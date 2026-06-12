@@ -40,6 +40,7 @@ int main(int argc, char **argv)
     }
 
     Engine engine(&db);
+    engine.setStartHidden(app.arguments().contains(QStringLiteral("--hidden")));
     WindowWatcher watcher;
     QObject::connect(&watcher, &WindowWatcher::activeWindowChanged, &engine, &Engine::onActiveWindowChanged);
 

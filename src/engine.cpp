@@ -5,9 +5,19 @@
 #include <KConfigGroup>
 #include <KSharedConfig>
 
+#include <QCoreApplication>
 #include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QStandardPaths>
 
 static constexpr int HEARTBEAT_MS = 30 * 1000;
+
+static QString autostartFilePath()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
+        + QStringLiteral("/autostart/io.github.marvi.tempus.desktop");
+}
 
 Engine::Engine(Database *db, QObject *parent)
     : QObject(parent)
@@ -67,6 +77,49 @@ void Engine::setIdleMinutes(int minutes)
     config.writeEntry("idleMinutes", minutes);
     config.sync();
     Q_EMIT idleMinutesChanged();
+}
+
+bool Engine::autostart() const
+{
+    return QFile::exists(autostartFilePath());
+}
+
+void Engine::setAutostart(bool enabled)
+{
+    if (enabled == autostart()) {
+        return;
+    }
+    if (enabled) {
+        const QString path = autostartFilePath();
+        QDir().mkpath(path.left(path.lastIndexOf(QLatin1Char('/'))));
+        QFile file(path);
+        if (file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+            const QString content = QStringLiteral(
+                "[Desktop Entry]\n"
+                "Type=Application\n"
+                "Name=Tempus\n"
+                "Comment=Automatic time tracking for KDE\n"
+                "Exec=%1 --hidden\n"
+                "Icon=chronometer\n"
+                "Terminal=false\n").arg(QCoreApplication::applicationFilePath());
+            file.write(content.toUtf8());
+        }
+    } else {
+        QFile::remove(autostartFilePath());
+    }
+    Q_EMIT autostartChanged();
+}
+
+QStringList Engine::categories() const
+{
+    return m_db->categories();
+}
+
+void Engine::setCategory(const QString &appId, const QString &category)
+{
+    m_db->setCategory(appId, category.trimmed());
+    Q_EMIT categoriesChanged();
+    Q_EMIT statsChanged(); // models reload to pick up the new grouping
 }
 
 void Engine::onActiveWindowChanged(const QString &appId, const QString &caption)

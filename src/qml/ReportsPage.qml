@@ -17,12 +17,21 @@ Kirigami.ScrollablePage {
             width: list.width
             spacing: Kirigami.Units.largeSpacing
 
-            QQC2.ComboBox {
-                model: ["Today", "Last 7 days", "Last 30 days"]
-                currentIndex: ReportModel.rangeMode
-                onActivated: (index) => ReportModel.rangeMode = index
+            RowLayout {
+                spacing: Kirigami.Units.largeSpacing
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: Kirigami.Units.largeSpacing
+
+                QQC2.ComboBox {
+                    model: ["Today", "Last 7 days", "Last 30 days"]
+                    currentIndex: ReportModel.rangeMode
+                    onActivated: (index) => ReportModel.rangeMode = index
+                }
+                QQC2.Switch {
+                    text: "Group by category"
+                    checked: ReportModel.byCategory
+                    onToggled: ReportModel.byCategory = checked
+                }
             }
 
             Item {
@@ -67,7 +76,7 @@ Kirigami.ScrollablePage {
 
             Kirigami.Heading {
                 level: 2
-                text: "By application"
+                text: ReportModel.byCategory ? "By category" : "By application"
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.bottomMargin: Kirigami.Units.smallSpacing
             }
@@ -75,8 +84,12 @@ Kirigami.ScrollablePage {
 
         delegate: QQC2.ItemDelegate {
             width: list.width
-            hoverEnabled: false
-            down: false
+            hoverEnabled: !ReportModel.byCategory
+            onClicked: {
+                if (!ReportModel.byCategory) {
+                    applicationWindow().openCategoryDialog(model.appId, model.name, model.category)
+                }
+            }
 
             contentItem: RowLayout {
                 spacing: Kirigami.Units.largeSpacing
@@ -89,7 +102,7 @@ Kirigami.ScrollablePage {
                 }
 
                 Kirigami.Icon {
-                    source: model.appId
+                    source: ReportModel.byCategory ? "view-categories" : model.appId
                     fallback: "application-x-executable"
                     Layout.preferredWidth: Kirigami.Units.iconSizes.medium
                     Layout.preferredHeight: Kirigami.Units.iconSizes.medium

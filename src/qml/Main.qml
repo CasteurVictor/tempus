@@ -10,6 +10,14 @@ Kirigami.ApplicationWindow {
     title: "Tempus"
     width: 820
     height: 620
+    visible: !Engine.startHidden
+
+    function openCategoryDialog(appId, name, category) {
+        categoryDialog.appId = appId
+        categoryDialog.appName = name
+        categoryCombo.editText = category
+        categoryDialog.open()
+    }
 
     globalDrawer: Kirigami.GlobalDrawer {
         actions: [
@@ -48,19 +56,63 @@ Kirigami.ApplicationWindow {
         standardButtons: Kirigami.Dialog.Close
         padding: Kirigami.Units.largeSpacing
 
-        RowLayout {
+        ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
-            QQC2.Label {
-                text: "Consider me idle after"
+
+            RowLayout {
+                spacing: Kirigami.Units.largeSpacing
+                QQC2.Label {
+                    text: "Consider me idle after"
+                }
+                QQC2.SpinBox {
+                    from: 1
+                    to: 120
+                    value: Engine.idleMinutes
+                    onValueModified: Engine.idleMinutes = value
+                }
+                QQC2.Label {
+                    text: "minutes"
+                }
             }
-            QQC2.SpinBox {
-                from: 1
-                to: 120
-                value: Engine.idleMinutes
-                onValueModified: Engine.idleMinutes = value
+
+            QQC2.Switch {
+                text: "Start tracking on login"
+                checked: Engine.autostart
+                onToggled: Engine.autostart = checked
+            }
+        }
+    }
+
+    Kirigami.Dialog {
+        id: categoryDialog
+
+        property string appId
+        property string appName
+
+        title: "Category for " + appName
+        standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+        padding: Kirigami.Units.largeSpacing
+        preferredWidth: Kirigami.Units.gridUnit * 18
+        onAccepted: Engine.setCategory(appId, categoryCombo.editText)
+
+        ColumnLayout {
+            spacing: Kirigami.Units.largeSpacing
+
+            QQC2.Label {
+                text: "Pick an existing category or type a new one:"
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+            }
+            QQC2.ComboBox {
+                id: categoryCombo
+                editable: true
+                model: Engine.categories
+                Layout.fillWidth: true
             }
             QQC2.Label {
-                text: "minutes"
+                text: "Leave empty to remove the category."
+                opacity: 0.6
+                font: Kirigami.Theme.smallFont
             }
         }
     }

@@ -24,3 +24,17 @@
 12	100	1781254387101562970	/home/Marvi/Projects/time-tracking/build/tempus_autogen/mocs_compilation.cpp	9f7ca02707a23e34
 101	5007	1781254387190562060	CMakeFiles/tempus.dir/src/engine.cpp.o	5ab045f93bed5225
 5007	6017	1781254392096511904	bin/tempus	e5c1d0b19ff9a2b0
+11	830	1781255400244221047	tempus_autogen/timestamp	9f7ca02707a23e34
+11	830	1781255400244221047	tempus_autogen/mocs_compilation.cpp	9f7ca02707a23e34
+11	830	1781255400244221047	/home/Marvi/Projects/time-tracking/build/tempus_autogen/timestamp	9f7ca02707a23e34
+11	830	1781255400244221047	/home/Marvi/Projects/time-tracking/build/tempus_autogen/mocs_compilation.cpp	9f7ca02707a23e34
+831	852	1781255400294220540	.qt/rcc/qrc_qml.cpp	e363eaa2ef0b84db
+831	852	1781255400294220540	/home/Marvi/Projects/time-tracking/build/.qt/rcc/qrc_qml.cpp	e363eaa2ef0b84db
+855	891	1781255400300094692	CMakeFiles/tempus.dir/build/.qt/rcc/qrc_qml.cpp.o	b468284778a8c2ea
+854	5587	1781255400299220489	CMakeFiles/tempus.dir/src/trayicon.cpp.o	65368a516e0440d8
+852	5621	1781255400296220520	CMakeFiles/tempus.dir/tempus_autogen/mocs_compilation.cpp.o	1c638a4bc367d4ac
+854	5787	1781255400298717991	CMakeFiles/tempus.dir/src/engine.cpp.o	5ab045f93bed5225
+854	5818	1781255400299213891	CMakeFiles/tempus.dir/src/reportmodel.cpp.o	72d7e2dd8305988a
+853	5840	1781255400298273467	CMakeFiles/tempus.dir/src/database.cpp.o	f047aa8a1e6c0a6a
+853	6525	1781255400297220510	CMakeFiles/tempus.dir/src/main.cpp.o	ba5db461759f6e1f
+6525	7481	1781255405969163009	bin/tempus	e5c1d0b19ff9a2b0

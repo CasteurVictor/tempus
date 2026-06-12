@@ -34,6 +34,12 @@ bool Database::open()
         return false;
     }
     q.exec(QStringLiteral("CREATE INDEX IF NOT EXISTS idx_intervals_start ON intervals(start_ts)"));
+    if (!q.exec(QStringLiteral("CREATE TABLE IF NOT EXISTS app_categories ("
+                               "app_id TEXT PRIMARY KEY,"
+                               "category TEXT NOT NULL)"))) {
+        qWarning("Failed to create categories table: %s", qPrintable(q.lastError().text()));
+        return false;
+    }
     return true;
 }
 
@@ -73,16 +79,65 @@ QList<Database::AppTotal> Database::appTotals(qint64 from, qint64 to) const
 {
     QList<AppTotal> result;
     QSqlQuery q(m_db);
-    q.prepare(QStringLiteral("SELECT app_id, SUM(MIN(end_ts, ?) - MAX(start_ts, ?)) AS secs "
-                             "FROM intervals WHERE end_ts > ? AND start_ts < ? "
-                             "GROUP BY app_id HAVING secs > 0 ORDER BY secs DESC"));
+    q.prepare(QStringLiteral("SELECT i.app_id, c.category, SUM(MIN(i.end_ts, ?) - MAX(i.start_ts, ?)) AS secs "
+                             "FROM intervals i LEFT JOIN app_categories c ON c.app_id = i.app_id "
+                             "WHERE i.end_ts > ? AND i.start_ts < ? "
+                             "GROUP BY i.app_id HAVING secs > 0 ORDER BY secs DESC"));
     q.addBindValue(to);
     q.addBindValue(from);
     q.addBindValue(from);
     q.addBindValue(to);
     if (q.exec()) {
         while (q.next()) {
-            result.append({q.value(0).toString(), q.value(1).toLongLong()});
+            result.append({q.value(0).toString(), q.value(1).toString(), q.value(2).toLongLong()});
+        }
+    }
+    return result;
+}
+
+QList<Database::AppTotal> Database::categoryTotals(qint64 from, qint64 to) const
+{
+    QList<AppTotal> result;
+    QSqlQuery q(m_db);
+    q.prepare(QStringLiteral("SELECT COALESCE(c.category, 'Uncategorized') AS cat, "
+                             "SUM(MIN(i.end_ts, ?) - MAX(i.start_ts, ?)) AS secs "
+                             "FROM intervals i LEFT JOIN app_categories c ON c.app_id = i.app_id "
+                             "WHERE i.end_ts > ? AND i.start_ts < ? "
+                             "GROUP BY cat HAVING secs > 0 ORDER BY secs DESC"));
+    q.addBindValue(to);
+    q.addBindValue(from);
+    q.addBindValue(from);
+    q.addBindValue(to);
+    if (q.exec()) {
+        while (q.next()) {
+            result.append({QString(), q.value(0).toString(), q.value(1).toLongLong()});
+        }
+    }
+    return result;
+}
+
+void Database::setCategory(const QString &appId, const QString &category)
+{
+    QSqlQuery q(m_db);
+    if (category.isEmpty()) {
+        q.prepare(QStringLiteral("DELETE FROM app_categories WHERE app_id = ?"));
+        q.addBindValue(appId);
+    } else {
+        q.prepare(QStringLiteral("INSERT INTO app_categories (app_id, category) VALUES (?, ?) "
+                                 "ON CONFLICT(app_id) DO UPDATE SET category = excluded.category"));
+        q.addBindValue(appId);
+        q.addBindValue(category);
+    }
+    q.exec();
+}
+
+QStringList Database::categories() const
+{
+    QStringList result;
+    QSqlQuery q(m_db);
+    if (q.exec(QStringLiteral("SELECT DISTINCT category FROM app_categories ORDER BY category"))) {
+        while (q.next()) {
+            result.append(q.value(0).toString());
         }
     }
     return result;

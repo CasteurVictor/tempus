@@ -41,25 +41,31 @@ template <> constexpr inline auto ReportModel::qt_create_metaobjectdata<qt_meta_
         "ReportModel",
         "rangeModeChanged",
         "",
+        "byCategoryChanged",
         "totalsChanged",
         "reload",
         "rangeMode",
+        "byCategory",
         "totalText"
     };
 
     QtMocHelpers::UintData qt_methods {
         // Signal 'rangeModeChanged'
         QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
-        // Signal 'totalsChanged'
+        // Signal 'byCategoryChanged'
         QtMocHelpers::SignalData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'totalsChanged'
+        QtMocHelpers::SignalData<void()>(4, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'reload'
-        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'rangeMode'
-        QtMocHelpers::PropertyData<int>(5, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
+        QtMocHelpers::PropertyData<int>(6, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
+        // property 'byCategory'
+        QtMocHelpers::PropertyData<bool>(7, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 1),
         // property 'totalText'
-        QtMocHelpers::PropertyData<QString>(6, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(8, QMetaType::QString, QMC::DefaultPropertyFlags, 2),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -82,22 +88,26 @@ void ReportModel::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->rangeModeChanged(); break;
-        case 1: _t->totalsChanged(); break;
-        case 2: _t->reload(); break;
+        case 1: _t->byCategoryChanged(); break;
+        case 2: _t->totalsChanged(); break;
+        case 3: _t->reload(); break;
         default: ;
         }
     }
     if (_c == QMetaObject::IndexOfMethod) {
         if (QtMocHelpers::indexOfMethod<void (ReportModel::*)()>(_a, &ReportModel::rangeModeChanged, 0))
             return;
-        if (QtMocHelpers::indexOfMethod<void (ReportModel::*)()>(_a, &ReportModel::totalsChanged, 1))
+        if (QtMocHelpers::indexOfMethod<void (ReportModel::*)()>(_a, &ReportModel::byCategoryChanged, 1))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (ReportModel::*)()>(_a, &ReportModel::totalsChanged, 2))
             return;
     }
     if (_c == QMetaObject::ReadProperty) {
         void *_v = _a[0];
         switch (_id) {
         case 0: *reinterpret_cast<int*>(_v) = _t->rangeMode(); break;
-        case 1: *reinterpret_cast<QString*>(_v) = _t->totalText(); break;
+        case 1: *reinterpret_cast<bool*>(_v) = _t->byCategory(); break;
+        case 2: *reinterpret_cast<QString*>(_v) = _t->totalText(); break;
         default: break;
         }
     }
@@ -105,6 +115,7 @@ void ReportModel::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
         void *_v = _a[0];
         switch (_id) {
         case 0: _t->setRangeMode(*reinterpret_cast<int*>(_v)); break;
+        case 1: _t->setByCategory(*reinterpret_cast<bool*>(_v)); break;
         default: break;
         }
     }
@@ -129,20 +140,20 @@ int ReportModel::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 3)
+        if (_id < 4)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 3;
+        _id -= 4;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 3)
+        if (_id < 4)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 3;
+        _id -= 4;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
             || _c == QMetaObject::RegisterPropertyMetaType) {
         qt_static_metacall(this, _c, _id, _a);
-        _id -= 2;
+        _id -= 3;
     }
     return _id;
 }
@@ -154,8 +165,14 @@ void ReportModel::rangeModeChanged()
 }
 
 // SIGNAL 1
-void ReportModel::totalsChanged()
+void ReportModel::byCategoryChanged()
 {
     QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
+}
+
+// SIGNAL 2
+void ReportModel::totalsChanged()
+{
+    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
 }
 QT_WARNING_POP

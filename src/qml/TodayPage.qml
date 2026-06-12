@@ -73,8 +73,11 @@ Kirigami.ScrollablePage {
 
         delegate: QQC2.ItemDelegate {
             width: list.width
-            hoverEnabled: false
-            down: false
+            onClicked: applicationWindow().openCategoryDialog(model.appId, model.name, model.category)
+
+            QQC2.ToolTip.text: "Click to assign a category"
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: 800
 
             contentItem: RowLayout {
                 spacing: Kirigami.Units.largeSpacing
@@ -95,6 +98,15 @@ Kirigami.ScrollablePage {
                             text: model.name
                             font.bold: true
                             elide: Text.ElideRight
+                        }
+                        QQC2.Label {
+                            text: model.category
+                            visible: model.category.length > 0
+                            opacity: 0.6
+                            Layout.fillWidth: true
+                        }
+                        Item {
+                            visible: model.category.length === 0
                             Layout.fillWidth: true
                         }
                         QQC2.Label {

@@ -31,6 +31,16 @@ void ReportModel::setRangeMode(int mode)
     reload();
 }
 
+void ReportModel::setByCategory(bool byCategory)
+{
+    if (m_byCategory == byCategory) {
+        return;
+    }
+    m_byCategory = byCategory;
+    Q_EMIT byCategoryChanged();
+    reload();
+}
+
 QString ReportModel::totalText() const
 {
     return Engine::formatDuration(m_total);
@@ -52,6 +62,8 @@ QVariant ReportModel::data(const QModelIndex &index, int role) const
         return row.appId;
     case NameRole:
         return row.name;
+    case CategoryRole:
+        return row.category;
     case SecondsRole:
         return row.seconds;
     case DurationRole:
@@ -69,6 +81,7 @@ QHash<int, QByteArray> ReportModel::roleNames() const
     return {
         {AppIdRole, "appId"},
         {NameRole, "name"},
+        {CategoryRole, "category"},
         {SecondsRole, "seconds"},
         {DurationRole, "duration"},
         {PercentRole, "percent"},
@@ -95,9 +108,10 @@ void ReportModel::reload()
     beginResetModel();
     m_rows.clear();
     m_total = 0;
-    const auto totals = m_db->appTotals(from, now);
+    const auto totals = m_byCategory ? m_db->categoryTotals(from, now) : m_db->appTotals(from, now);
     for (const auto &t : totals) {
-        m_rows.append({t.appId, Engine::prettyAppName(t.appId), t.seconds});
+        const QString name = m_byCategory ? t.category : Engine::prettyAppName(t.appId);
+        m_rows.append({t.appId, name, t.category, t.seconds});
         m_total += t.seconds;
     }
     endResetModel();
