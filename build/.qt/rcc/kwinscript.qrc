@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="kwinscript/tracker.js">/home/Marvi/Projects/time-tracking/kwinscript/tracker.js</file>
+  </qresource>
+</RCC>
+

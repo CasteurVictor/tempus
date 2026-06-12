@@ -1,0 +1,8 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="qml/Main.qml">/home/Marvi/Projects/time-tracking/src/qml/Main.qml</file>
+    <file alias="qml/TodayPage.qml">/home/Marvi/Projects/time-tracking/src/qml/TodayPage.qml</file>
+    <file alias="qml/ReportsPage.qml">/home/Marvi/Projects/time-tracking/src/qml/ReportsPage.qml</file>
+  </qresource>
+</RCC>
+

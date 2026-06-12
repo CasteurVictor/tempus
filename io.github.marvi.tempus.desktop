@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Tempus
+GenericName=Time Tracker
+Comment=Automatic time tracking for KDE
+Exec=tempus
+Icon=chronometer
+Type=Application
+Terminal=false
+Categories=Qt;KDE;Utility;
+StartupNotify=true

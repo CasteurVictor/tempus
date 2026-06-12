@@ -1,0 +1,13 @@
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/uninstall.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/fetch-translations.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/tempus.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/tempus_other_files.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/test.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/edit_cache.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/rebuild_cache.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/list_install_components.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/install.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/install/local.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/install/strip.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/tempus_autogen_timestamp_deps.dir
+/home/Marvi/Projects/time-tracking/build/CMakeFiles/tempus_autogen.dir
